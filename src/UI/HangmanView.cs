@@ -57,6 +57,7 @@ public static class HangmanVisualizer
 
     public static void DisplayWelcomeMessage()
     {
+        Console.Clear();
         Console.WriteLine("Добро пожаловать в игру 'Виселица'!");
         Console.WriteLine("Угадайте слово, вводя по одной букве за раз.");
         Console.WriteLine();

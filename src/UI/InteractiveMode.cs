@@ -33,13 +33,20 @@ public class InteractiveMode
         Console.WriteLine("1 - Легкий (8 попыток)");
         Console.WriteLine("2 - Средний (6 попыток)");
         Console.WriteLine("3 - Сложный (5 попыток)");
-        Console.WriteLine("4 - Случайный");
-        Console.Write("Ваш выбор (1-4): ");
+        Console.WriteLine("4 или Enter - Случайный");
+        Console.Write("Ваш выбор (1-4 или Enter): ");
 
         while (true)
         {
             var input = Console.ReadLine();
-            switch (input)
+
+            if (string.IsNullOrEmpty(input))
+            {
+                var random = new Random();
+                return (DifficultyLevel)random.Next(0, 3);
+            }
+
+            switch (input.Trim())
             {
                 case "1":
                     return DifficultyLevel.Easy;
@@ -51,7 +58,7 @@ public class InteractiveMode
                     var random = new Random();
                     return (DifficultyLevel)random.Next(0, 3);
                 default:
-                    Console.Write("Пожалуйста, введите число от 1 до 4: ");
+                    Console.Write("Пожалуйста, введите число от 1 до 4 или нажмите Enter: ");
                     break;
             }
         }
@@ -67,13 +74,20 @@ public class InteractiveMode
         {
             Console.WriteLine($"{i + 1} - {categories[i]}");
         }
-        Console.WriteLine($"{categories.Count + 1} - Случайная");
+        Console.WriteLine($"{categories.Count + 1} или Enter - Случайная");
         Console.Write($"Ваш выбор (1-{categories.Count + 1}): ");
 
         while (true)
         {
             var input = Console.ReadLine();
-            if (int.TryParse(input, out int choice) && choice >= 1 && choice <= categories.Count + 1)
+
+            if (string.IsNullOrEmpty(input))
+            {
+                var random = new Random();
+                return categories[random.Next(categories.Count)];
+            }
+
+            if (int.TryParse(input.Trim(), out int choice) && choice >= 1 && choice <= categories.Count + 1)
             {
                 if (choice == categories.Count + 1)
                 {
@@ -82,7 +96,7 @@ public class InteractiveMode
                 }
                 return categories[choice - 1];
             }
-            Console.Write($"Пожалуйста, введите число от 1 до {categories.Count + 1}: ");
+            Console.Write($"Пожалуйста, введите число от 1 до {categories.Count + 1} или нажмите Enter: ");
         }
     }
 
