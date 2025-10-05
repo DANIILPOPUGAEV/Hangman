@@ -17,7 +17,7 @@ public class GameState
 
     public GameState(string targetWord, int maxAttempts, string hint = null)
     {
-        TargetWord = targetWord.ToUpper();
+        TargetWord = targetWord.ToLower();
         Hint = hint;
         MaxAttempts = maxAttempts;
         RemainingAttempts = maxAttempts;
@@ -41,7 +41,7 @@ public class GameState
 
     public bool GuessLetter(char letter)
     {
-        letter = char.ToUpper(letter);
+        letter = char.ToLower(letter);
 
         if (GuessedLetters.Contains(letter) || WrongLetters.Contains(letter)) { return false; }
 

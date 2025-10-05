@@ -183,7 +183,7 @@ public class InteractiveMode
         {
             var gameState = _engine.MakeGuess(letter);
 
-            if (gameState.GuessedLetters.Contains(char.ToUpper(letter)))
+            if (gameState.GuessedLetters.Contains(char.ToLower(letter)))
             {
                 Console.WriteLine();
                 Console.WriteLine("Правильно! Буква есть в слове.");

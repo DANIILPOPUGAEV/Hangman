@@ -8,14 +8,6 @@ public static class HangmanArtData
               
               
               
-                ======
-            """,
-            """
-                  
-                  
-                  
-                  
-                  
                 |======
             """,
             """
@@ -28,6 +20,7 @@ public static class HangmanArtData
             """,
             """
                 +---+
+                |
                 |
                 |
                 |
@@ -37,6 +30,7 @@ public static class HangmanArtData
             """
                 +---+
                 |   |
+                |
                 |
                 |
                 |
@@ -48,6 +42,7 @@ public static class HangmanArtData
                 |   O
                 |
                 |
+                |
                 |======
             """,
             """
@@ -56,13 +51,6 @@ public static class HangmanArtData
                 |   O
                 |   |
                 |
-                |======
-            """,
-            """
-                +---+
-                |   |
-                |   O
-                |  /|
                 |
                 |======
             """,
@@ -72,14 +60,7 @@ public static class HangmanArtData
                 |   O
                 |  /|\
                 |
-                |======
-            """,
-            """
-                +---+
-                |   |
-                |   O
-                |  /|\
-                |  /
+                |
                 |======
             """,
             """
@@ -88,14 +69,26 @@ public static class HangmanArtData
                 |   O
                 |  /|\
                 |  / \
+                |
                 |======
             """
         };
 
-    public static string GetDrawing(int attempt)
+    public static string GetDrawing(int wrongAttempts, int maxAttempts, bool isGameLost = false)
     {
-        if (attempt < 0) { return Drawings[0]; }
-        if (attempt >= Drawings.Length) { return Drawings[^1]; }
-        return Drawings[attempt];
+        if (isGameLost)
+        {
+            return Drawings[^1];
+        }
+
+        int totalDrawings = Drawings.Length;
+        int startOffset = Math.Max(0, totalDrawings - maxAttempts - 1);
+        double progress = (double)wrongAttempts / maxAttempts;
+        int index = startOffset + (int)(progress * (totalDrawings - startOffset - 1));
+
+        if (index < 0) { index = 0; }
+        if (index >= totalDrawings) { index = totalDrawings - 1; }
+
+        return Drawings[index];
     }
 }

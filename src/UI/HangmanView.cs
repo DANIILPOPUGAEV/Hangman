@@ -6,7 +6,7 @@ namespace Hangman.UI;
 public static class HangmanVisualizer
 {
     public static void DisplayGameState(GameState gameState, string category = null,
-                                      DifficultyLevel? difficulty = null, string hint = null)
+                                  DifficultyLevel? difficulty = null, string hint = null)
     {
         Console.Clear();
         Console.WriteLine("=== ИГРА 'ВИСЕЛИЦА' ===");
@@ -19,30 +19,27 @@ public static class HangmanVisualizer
             Console.WriteLine();
         }
 
-        // Отображение виселицы
-        int drawingIndex = gameState.MaxAttempts - gameState.RemainingAttempts;
-        string drawing = HangmanArtData.GetDrawing(drawingIndex);
+        int wrongAttempts = gameState.MaxAttempts - gameState.RemainingAttempts;
+        bool isGameLost = gameState.Result == GameResult.NEG;
+
+        string drawing = HangmanArtData.GetDrawing(wrongAttempts, gameState.MaxAttempts, isGameLost);
         Console.WriteLine(drawing);
         Console.WriteLine();
 
-        // Отображение прогресса
         Console.WriteLine($"Слово: {gameState.GetProgressString()}");
         Console.WriteLine();
 
-
-        // Отображение информации о подсказке
         if (hint != null && !gameState.HintUsed)
         {
-            Console.WriteLine("💡 Доступна подсказка (команда: hint)");
+            Console.WriteLine($"Доступна подсказка (команда: hint, стоимость: -{gameState.HintPenalty} попытки)");
         }
         else if (gameState.HintUsed)
         {
-            Console.WriteLine($"💡 Подсказка использована: {hint}");
+            Console.WriteLine($"Подсказка использована: {hint}");
         }
 
         Console.WriteLine();
 
-        // Отображение использованных букв
         if (gameState.WrongLetters.Any())
         {
             Console.WriteLine($"Неверные буквы: {string.Join(", ", gameState.WrongLetters)}");

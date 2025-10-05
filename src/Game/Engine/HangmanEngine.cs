@@ -63,20 +63,27 @@ public class HangmanEngine
 
     public string ProcessNonInteractiveGame(string targetWord, string guesses)
     {
-        int maxAttempts = targetWord.Length <= 5 ? 6 : targetWord.Length <= 8 ? 7 : 8;
-        _currentGame = new GameState(targetWord, maxAttempts);
-        _currentWord = new Word(targetWord, "Подсказка не доступна в неинтерактивном режиме", "Неизвестно");
+        targetWord = targetWord.ToLower();
+        guesses = guesses.ToLower();
 
-        foreach (char guess in guesses)
+        char[] result = new char[targetWord.Length];
+        for (int i = 0; i < result.Length; i++)
         {
-            if (_currentGame.Result != GameResult.InProgress) { break; }
+            result[i] = '*';
+        }
 
-            if (char.IsLetter(guess))
+        int minLength = Math.Min(targetWord.Length, guesses.Length);
+        for (int i = 0; i < minLength; i++)
+        {
+            if (char.IsLetter(guesses[i]) && targetWord[i] == guesses[i])
             {
-                _currentGame.GuessLetter(guess);
+                result[i] = targetWord[i];
             }
         }
 
-        return $"{_currentGame.GetProgressString()};{_currentGame.Result}";
+        string progressString = new string(result);
+        string finalResult = progressString.Contains('*') ? "NEG" : "POS";
+
+        return $"{progressString};{finalResult}";
     }
 }

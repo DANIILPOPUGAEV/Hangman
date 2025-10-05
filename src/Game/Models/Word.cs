@@ -9,7 +9,7 @@ public class Word
 
     public Word(string text, string hint, string category)
     {
-        Text = text.ToUpper(); // Для упрощения сравнения букв независимо от регистра ввод
+        Text = text.ToLower(); // Для упрощения сравнения букв независимо от регистра ввод
         Hint = hint;
         Category = category;
     }

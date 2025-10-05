@@ -2,6 +2,7 @@ using Hangman.Game.Engine;
 using Hangman.Game.Enums;
 using Hangman.Game.Models;
 using Hangman.Game.Services;
+using Hangman.Game.Data;
 using Hangman.UI;
 namespace Tests;
 
@@ -39,11 +40,11 @@ public class HangmanTests
     {
         var gameState = new GameState("КОТ", 6);
 
-        bool result = gameState.GuessLetter('К');
+        bool result = gameState.GuessLetter('к');
 
         Assert.True(result);
-        Assert.Contains('К', gameState.GuessedLetters);
-        Assert.Equal("К**", gameState.GetProgressString());
+        Assert.Contains('к', gameState.GuessedLetters);
+        Assert.Equal("к**", gameState.GetProgressString());
     }
 
     [Fact]
@@ -51,10 +52,10 @@ public class HangmanTests
     {
         var gameState = new GameState("КОТ", 6);
 
-        bool result = gameState.GuessLetter('X');
+        bool result = gameState.GuessLetter('х');
 
         Assert.False(result);
-        Assert.Contains('X', gameState.WrongLetters);
+        Assert.Contains('х', gameState.WrongLetters);
         Assert.Equal(5, gameState.RemainingAttempts);
     }
 
@@ -122,9 +123,9 @@ public class HangmanTests
         var engine = new HangmanEngine();
         var nonInteractive = new NonInteractiveMode(engine);
 
-        string result = nonInteractive.Run("КОТ", "КТОА");
+        string result = nonInteractive.Run("кот", "ктоа");
 
-        Assert.Equal("КОТ;POS", result);
+        Assert.Equal("к**;NEG", result);
     }
 
     [Fact]
@@ -169,5 +170,38 @@ public class HangmanTests
 
         int count = wordService.GetWordsCountInCategory("Животные");
         Assert.True(count > 0);
+    }
+
+    [Fact]
+    public void Test_HangmanArt_Drawings_Count()
+    {
+        Assert.Equal(8, HangmanArtData.Drawings.Length);
+    }
+
+    [Fact]
+    public void Test_HangmanArt_GetDrawing_ValidIndex()
+    {
+        string drawing = HangmanArtData.GetDrawing(0, 5);
+        Assert.NotNull(drawing);
+        Assert.NotEmpty(drawing);
+    }
+
+    [Fact]
+    public void Test_WordData_GetDefaultCategories()
+    {
+        var categories = WordData.GetCategories();
+        Assert.NotNull(categories);
+        Assert.NotEmpty(categories);
+        Assert.Equal(4, categories.Count);
+    }
+
+    [Fact]
+    public void Test_WordData_GetAvailableCategoryNames()
+    {
+        var categoryNames = WordData.GetAvailableCategoryNames();
+        Assert.NotNull(categoryNames);
+        Assert.NotEmpty(categoryNames);
+        Assert.Contains("Животные", categoryNames);
+        Assert.Contains("Фрукты", categoryNames);
     }
 }
