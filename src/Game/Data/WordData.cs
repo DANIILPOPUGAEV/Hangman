@@ -50,30 +50,4 @@ public static class WordData
 
         return categories;
     }
-
-    public static WordCategory GetCategoryByName(string name)
-    {
-        return GetCategories().FirstOrDefault(c => c.Name == name);
-    }
-
-    public static List<string> GetAvailableCategoryNames()
-    {
-        return GetCategories().Select(c => c.Name).ToList();
-    }
-
-    public static Dictionary<DifficultyLevel, int> GetDefaultAttempts()
-    {
-        return new Dictionary<DifficultyLevel, int>
-            {
-                { DifficultyLevel.Easy, 8 },
-                { DifficultyLevel.Medium, 6 },
-                { DifficultyLevel.Hard, 5 }
-            };
-    }
-
-    public static int GetAttemptsForDifficulty(DifficultyLevel difficulty)
-    {
-        var attempts = GetDefaultAttempts();
-        return attempts.ContainsKey(difficulty) ? attempts[difficulty] : 6;
-    }
 }

@@ -17,8 +17,7 @@ public class HangmanEngine
     public void StartNewGame(DifficultyLevel difficulty, string categoryName = null)
     {
         _currentWord = _wordService.GetRandomWord(difficulty, categoryName);
-        if (_currentWord == null)
-            throw new InvalidOperationException("Не удалось выбрать слово для игры");
+        if (_currentWord == null) { throw new InvalidOperationException("Не удалось выбрать слово для игры"); }
 
         int maxAttempts = difficulty switch
         {
@@ -56,8 +55,6 @@ public class HangmanEngine
     {
         return _currentWord.Hint;
     }
-
-    public Word GetCurrentWord() => _currentWord;
 
     public GameState GetCurrentState() => _currentGame;
 

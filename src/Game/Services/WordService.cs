@@ -26,11 +26,6 @@ public class WordService
         }
     }
 
-    public void AddCategory(WordCategory category)
-    {
-        _categories[category.Name] = category;
-    }
-
     public Word? GetRandomWord(DifficultyLevel difficulty, string categoryName = null)
     {
         List<WordCategory> availableCategories;
@@ -75,15 +70,6 @@ public class WordService
         return _categories.ContainsKey(categoryName);
     }
 
-    public int GetWordsCountInCategory(string categoryName)
-    {
-        if (_categories.ContainsKey(categoryName))
-        {
-            return _categories[categoryName].Words.Values.Sum(words => words.Count);
-        }
-        return 0;
-    }
-
     public bool HasWordsForDifficulty(DifficultyLevel difficulty, string categoryName = null)
     {
         if (categoryName != null && _categories.ContainsKey(categoryName))
@@ -95,18 +81,5 @@ public class WordService
         return _categories.Values.Any(category =>
             category.Words.ContainsKey(difficulty) &&
             category.Words[difficulty].Count > 0);
-    }
-    public int GetTotalWordCount()
-    {
-        return _categories.Values.Sum(category =>
-            category.Words.Values.Sum(words => words.Count));
-    }
-
-    public Dictionary<string, int> GetWordsCountByCategory()
-    {
-        return _categories.ToDictionary(
-            kvp => kvp.Key,
-            kvp => kvp.Value.Words.Values.Sum(words => words.Count)
-        );
     }
 }

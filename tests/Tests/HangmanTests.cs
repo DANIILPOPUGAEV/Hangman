@@ -164,15 +164,6 @@ public class HangmanTests
     }
 
     [Fact]
-    public void Test_WordService_GetWordsCountInCategory()
-    {
-        var wordService = new WordService();
-
-        int count = wordService.GetWordsCountInCategory("∆Ë‚ÓÚÌ˚Â");
-        Assert.True(count > 0);
-    }
-
-    [Fact]
     public void Test_HangmanArt_Drawings_Count()
     {
         Assert.Equal(8, HangmanArtData.Drawings.Length);
@@ -196,12 +187,113 @@ public class HangmanTests
     }
 
     [Fact]
-    public void Test_WordData_GetAvailableCategoryNames()
+    public void Test_MakeGuess_ValidLetter_CorrectGuess()
     {
-        var categoryNames = WordData.GetAvailableCategoryNames();
-        Assert.NotNull(categoryNames);
-        Assert.NotEmpty(categoryNames);
-        Assert.Contains("∆Ë‚ÓÚÌ˚Â", categoryNames);
-        Assert.Contains("‘ÛÍÚ˚", categoryNames);
+        var wordService = new WordService();
+        var engine = new HangmanEngine(wordService);
+        engine.StartNewGame(DifficultyLevel.Easy, "∆Ë‚ÓÚÌ˚Â");
+
+        var gameState = engine.MakeGuess(' ');
+
+        Assert.NotNull(gameState);
+        Assert.Equal(GameResult.InProgress, gameState.Result);
+    }
+
+    [Fact]
+    public void Test_UpdateProgress_MultipleLetters()
+    {
+        var gameState = new GameState("Ã¿Ã¿", 6);
+
+        gameState.GuessLetter('Ã');
+        gameState.GuessLetter('¿');
+
+        Assert.Equal("Ï‡Ï‡", gameState.GetProgressString());
+    }
+
+    [Fact]
+    public void Test_UpdateProgress_RepeatedLetters()
+    {
+        var gameState = new GameState("¡¿¡”ÿ ¿", 6);
+
+        gameState.GuessLetter('¡');
+
+        Assert.Equal("·*·****", gameState.GetProgressString());
+    }
+
+    [Fact]
+    public void Test_CheckWinCondition_AllLettersGuessed()
+    {
+        var gameState = new GameState(" Œ“", 6);
+
+        gameState.GuessLetter(' ');
+        gameState.GuessLetter('Œ');
+        gameState.GuessLetter('“');
+
+        Assert.Equal(GameResult.POS, gameState.Result);
+        Assert.Equal("ÍÓÚ", gameState.GetProgressString());
+    }
+
+    [Fact]
+    public void Test_CheckWinCondition_PartialLetters_NotWon()
+    {
+        var gameState = new GameState(" Œ“", 6);
+
+        gameState.GuessLetter(' ');
+        gameState.GuessLetter('Œ');
+
+        Assert.Equal(GameResult.InProgress, gameState.Result);
+        Assert.Equal("ÍÓ*", gameState.GetProgressString());
+    }
+
+    [Fact]
+    public void Test_CheckLoseCondition_NoAttemptsLeft()
+    {
+        var gameState = new GameState(" Œ“", 3);
+
+        gameState.GuessLetter('X');
+        gameState.GuessLetter('Y');
+        gameState.GuessLetter('Z');
+
+        Assert.Equal(GameResult.NEG, gameState.Result);
+        Assert.Equal(0, gameState.RemainingAttempts);
+    }
+
+    [Fact]
+    public void Test_CheckLoseCondition_OneAttemptLeft_NotLost()
+    {
+        var gameState = new GameState(" Œ“", 3);
+
+        gameState.GuessLetter('X');
+        gameState.GuessLetter('Y');
+
+        Assert.Equal(GameResult.InProgress, gameState.Result);
+        Assert.Equal(1, gameState.RemainingAttempts);
+    }
+
+    [Fact]
+    public void Test_CaseInsensitiveGuessing()
+    {
+        var gameState = new GameState("Ã‡Ï‡", 6);
+
+        gameState.GuessLetter('Ï');
+        gameState.GuessLetter('¿');
+
+        Assert.Equal("Ï‡Ï‡", gameState.GetProgressString());
+        Assert.Equal(GameResult.POS, gameState.Result);
+    }
+
+    [Fact]
+    public void Test_LoseWithPartialProgress()
+    {
+        var gameState = new GameState("œ–Œ√–¿ÃÃ»–Œ¬¿Õ»≈", 5);
+
+        gameState.GuessLetter('X');
+        gameState.GuessLetter('Y');
+        gameState.GuessLetter('Z');
+        gameState.GuessLetter('Q');
+        gameState.GuessLetter('W');
+
+        Assert.Equal(GameResult.NEG, gameState.Result);
+        Assert.True(gameState.GetProgressString().Contains('*'));
     }
 }
