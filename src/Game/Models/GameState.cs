@@ -19,7 +19,7 @@ public class GameState
     public bool HintUsed { get; private set; }
     public int HintPenalty { get; } = 2;
 
-    public GameState(string targetWord, int maxAttempts, string hint = null)
+    public GameState(string targetWord, int maxAttempts, string hint = "")
     {
         TargetWord = targetWord.ToLower();
         Hint = hint;

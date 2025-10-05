@@ -30,7 +30,7 @@ public class WordService
         }
     }
 
-    public Word? GetRandomWord(DifficultyLevel difficulty, string categoryName = null)
+    public Word? GetRandomWord(DifficultyLevel difficulty, string? categoryName = null)
     {
         List<WordCategory> availableCategories;
 
@@ -70,7 +70,7 @@ public class WordService
         return _categories.ContainsKey(categoryName);
     }
 
-    public bool HasWordsForDifficulty(DifficultyLevel difficulty, string categoryName = null)
+    public bool HasWordsForDifficulty(DifficultyLevel difficulty, string? categoryName = null)
     {
         if (categoryName != null && _categories.ContainsKey(categoryName))
         {

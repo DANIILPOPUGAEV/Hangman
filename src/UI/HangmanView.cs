@@ -10,8 +10,8 @@ namespace Hangman.UI;
 /// </summary>
 public static class HangmanVisualizer
 {
-    public static void DisplayGameState(GameState gameState, string category = null,
-                                  DifficultyLevel? difficulty = null, string hint = null)
+    public static void DisplayGameState(GameState gameState, string? category = null,
+                                  DifficultyLevel? difficulty = null, string? hint = null)
     {
         Console.Clear();
         Console.WriteLine("=== ИГРА 'ВИСЕЛИЦА' ===");

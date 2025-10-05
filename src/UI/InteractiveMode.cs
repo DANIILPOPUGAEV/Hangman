@@ -109,60 +109,69 @@ public class InteractiveMode
     {
         var gameState = _engine.GetCurrentState();
 
-        while (gameState.Result == GameResult.InProgress)
+        if (gameState == null)
         {
-            HangmanVisualizer.DisplayGameState(gameState, category, difficulty, _engine.GetCurrentHint());
-
-            Console.WriteLine("Команды:");
-            Console.WriteLine($"  [буква] - угадать букву");
-            Console.WriteLine($"  hint - получить подсказку (-{gameState.HintPenalty} попытки)");
-            Console.WriteLine($"  help - показать справку");
-            Console.WriteLine($"  quit - выйти из игры");
-            Console.Write("Ваш выбор: ");
-
-            var input = Console.ReadLine()?.Trim().ToLower();
-
-            if (string.IsNullOrEmpty(input))
-            {
-                ShowErrorMessage("Пожалуйста, введите команду.");
-                continue;
-            }
-
-            if (input == "quit")
-            {
-                Console.WriteLine("Игра прервана.");
-                return;
-            }
-
-            if (input == "help")
-            {
-                HangmanVisualizer.DisplayHelp();
-                continue;
-            }
-
-            if (input == "hint")
-            {
-                ProcessHintCommand(gameState);
-                continue;
-            }
-
-            if (input.Length > 1)
-            {
-                ShowErrorMessage("Пожалуйста, введите только одну букву или команду.");
-                continue;
-            }
-
-            char letter = input[0];
-            if (!char.IsLetter(letter))
-            {
-                ShowErrorMessage("Пожалуйста, введите букву (A-Я) или команду.");
-                continue;
-            }
-
-            ProcessLetterGuess(letter);
-            gameState = _engine.GetCurrentState();
+            Console.WriteLine("Ошибка: состояние игры не инициализировано");
+            return;
         }
+        else 
+        {
+#pragma warning disable CS8602 // Разыменование вероятной пустой ссылки.
+            while (gameState.Result == GameResult.InProgress)
+            {
+                HangmanVisualizer.DisplayGameState(gameState, category, difficulty, _engine.GetCurrentHint());
 
+                Console.WriteLine("Команды:");
+                Console.WriteLine($"  [буква] - угадать букву");
+                Console.WriteLine($"  hint - получить подсказку (-{gameState.HintPenalty} попытки)");
+                Console.WriteLine($"  help - показать справку");
+                Console.WriteLine($"  quit - выйти из игры");
+                Console.Write("Ваш выбор: ");
+
+                var input = Console.ReadLine()?.Trim().ToLower();
+
+                if (string.IsNullOrEmpty(input))
+                {
+                    ShowErrorMessage("Пожалуйста, введите команду.");
+                    continue;
+                }
+
+                if (input == "quit")
+                {
+                    Console.WriteLine("Игра прервана.");
+                    return;
+                }
+
+                if (input == "help")
+                {
+                    HangmanVisualizer.DisplayHelp();
+                    continue;
+                }
+
+                if (input == "hint")
+                {
+                    ProcessHintCommand(gameState);
+                    continue;
+                }
+
+                if (input.Length > 1)
+                {
+                    ShowErrorMessage("Пожалуйста, введите только одну букву или команду.");
+                    continue;
+                }
+
+                char letter = input[0];
+                if (!char.IsLetter(letter))
+                {
+                    ShowErrorMessage("Пожалуйста, введите букву (A-Я) или команду.");
+                    continue;
+                }
+
+                ProcessLetterGuess(letter);
+                gameState = _engine.GetCurrentState();
+            }
+#pragma warning restore CS8602 // Разыменование вероятной пустой ссылки.
+        }
         HangmanVisualizer.DisplayGameState(gameState, category, difficulty, _engine.GetCurrentHint());
         HangmanVisualizer.DisplayGameResult(gameState);
 

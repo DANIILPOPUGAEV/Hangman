@@ -11,15 +11,21 @@ namespace Hangman.Game.Engine;
 public class HangmanEngine
 {
     private readonly WordService _wordService;
-    private GameState _currentGame;
-    private Word _currentWord;
+    private GameState? _currentGame;
+    private Word? _currentWord;
 
-    public HangmanEngine(WordService wordService = null)
+    public HangmanEngine() : this(new WordService())
     {
-        _wordService = wordService ?? new WordService();
     }
 
-    public void StartNewGame(DifficultyLevel difficulty, string categoryName = null)
+    public HangmanEngine(WordService wordService)
+    {
+        _wordService = wordService;
+        _currentGame = null;
+        _currentWord = null;
+    }
+
+    public void StartNewGame(DifficultyLevel difficulty, string categoryName = "")
     {
         _currentWord = _wordService.GetRandomWord(difficulty, categoryName);
         if (_currentWord == null) { throw new InvalidOperationException("Не удалось выбрать слово для игры"); }
@@ -58,10 +64,10 @@ public class HangmanEngine
 
     public string GetCurrentHint()
     {
-        return _currentWord.Hint;
+        return _currentWord?.Hint ?? "Подсказка не доступна";
     }
 
-    public GameState GetCurrentState() => _currentGame;
+    public GameState? GetCurrentState() => _currentGame;
 
     public string ProcessNonInteractiveGame(string targetWord, string guesses)
     {

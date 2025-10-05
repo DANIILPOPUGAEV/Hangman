@@ -72,14 +72,18 @@ public class HangmanTests
         engine.StartNewGame(DifficultyLevel.Easy, "Семья");
 
         var initialState = engine.GetCurrentState();
+#pragma warning disable CS8602 // Разыменование вероятной пустой ссылки.
         int initialAttempts = initialState.RemainingAttempts;
+#pragma warning restore CS8602 // Разыменование вероятной пустой ссылки.
 
         bool hintUsed = engine.UseHint();
 
         var stateAfterHint = engine.GetCurrentState();
 
         Assert.True(hintUsed);
+#pragma warning disable CS8602 // Разыменование вероятной пустой ссылки.
         Assert.True(stateAfterHint.HintUsed);
+#pragma warning restore CS8602 // Разыменование вероятной пустой ссылки.
         Assert.Equal(initialAttempts - 2, stateAfterHint.RemainingAttempts);
     }
 
