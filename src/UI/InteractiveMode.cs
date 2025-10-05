@@ -114,7 +114,7 @@ public class InteractiveMode
             Console.WriteLine("Ошибка: состояние игры не инициализировано");
             return;
         }
-        else 
+        else
         {
 #pragma warning disable CS8602 // Разыменование вероятной пустой ссылки.
             while (gameState.Result == GameResult.InProgress)
