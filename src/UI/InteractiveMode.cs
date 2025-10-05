@@ -4,6 +4,11 @@ using Hangman.Game.Models;
 using Hangman.Game.Services;
 
 namespace Hangman.UI;
+
+/// <summary>
+/// Класс для управления интерактивным режимом игры "Виселица".
+/// Обрабатывает пользовательский ввод, отображает интерфейс и управляет игровым процессом.
+/// </summary>
 public class InteractiveMode
 {
     private readonly HangmanEngine _engine;

@@ -4,6 +4,10 @@ using Hangman.Game.Models;
 
 namespace Hangman.Game.Services;
 
+/// <summary>
+/// Сервис для работы со словарем игры, предоставляющий функциональность
+/// для выбора случайных слов по категориям и уровням сложности.
+/// </summary>
 public class WordService
 {
     private readonly Dictionary<string, WordCategory> _categories;

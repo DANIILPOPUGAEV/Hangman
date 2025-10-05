@@ -1,7 +1,11 @@
 ﻿using Hangman.Game.Engine;
-using System;
-using System.Collections.Generic;
+
 namespace Hangman.UI;
+
+/// <summary>
+/// Класс для обработки неинтерактивного режима игры "Виселица".
+/// Выполняет проверку угадывания слова по буквам.
+/// </summary>
 public class NonInteractiveMode
 {
     private readonly HangmanEngine _engine;

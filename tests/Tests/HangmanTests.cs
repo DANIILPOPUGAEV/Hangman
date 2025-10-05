@@ -8,6 +8,7 @@ namespace Tests;
 
 public class HangmanTests
 {
+    // Проверка корректной инициализации WordService и наличие слов
     [Fact]
     public void Test_WordService_Initialization()
     {
@@ -21,6 +22,7 @@ public class HangmanTests
         Assert.NotNull(word.Category);
     }
 
+    // Проверка наличия слов для всех уровней сложности
     [Fact]
     public void Test_WordService_HasWordsForDifficulty()
     {
@@ -35,6 +37,7 @@ public class HangmanTests
         Assert.True(hasHardWords);
     }
 
+    // Тест на угадывание правильной буквы
     [Fact]
     public void Test_GameState_GuessCorrectLetter()
     {
@@ -47,6 +50,7 @@ public class HangmanTests
         Assert.Equal("к**", gameState.GetProgressString());
     }
 
+    // Тест на угадывание неправильной буквы
     [Fact]
     public void Test_GameState_GuessWrongLetter()
     {
@@ -59,6 +63,7 @@ public class HangmanTests
         Assert.Equal(5, gameState.RemainingAttempts);
     }
 
+    // Проверка использования подсказки и применение штрафа
     [Fact]
     public void Test_Hint_Usage()
     {
@@ -78,6 +83,7 @@ public class HangmanTests
         Assert.Equal(initialAttempts - 2, stateAfterHint.RemainingAttempts);
     }
 
+    // Проверка невозможности повторного использования подсказки
     [Fact]
     public void Test_Hint_NotAvailable_WhenAlreadyUsed()
     {
@@ -91,6 +97,7 @@ public class HangmanTests
         Assert.False(secondHint);
     }
 
+    // Проверка наличия содержательной подсказки
     [Fact]
     public void Test_Hint_HasContent()
     {
@@ -105,6 +112,7 @@ public class HangmanTests
         Assert.DoesNotContain("Подсказка не доступна", hint);
     }
 
+    // Проверка применения штрафа за подсказку
     [Fact]
     public void Test_Hint_PenaltyApplied()
     {
@@ -117,17 +125,19 @@ public class HangmanTests
         Assert.Equal(attemptsBefore - 2, attemptsAfter);
     }
 
+    // Тест выигрыша в неинтерактивном режиме
     [Fact]
     public void Test_NonInteractiveMode_Win()
     {
         var engine = new HangmanEngine();
         var nonInteractive = new NonInteractiveMode(engine);
 
-        string result = nonInteractive.Run("кот", "ктоа");
+        string result = nonInteractive.Run("кот", "кот");
 
-        Assert.Equal("к**;NEG", result);
+        Assert.Equal("кот;POS", result);
     }
 
+    // Тест проигрыша в неинтерактивном режиме
     [Fact]
     public void Test_NonInteractiveMode_Lose()
     {
@@ -139,6 +149,7 @@ public class HangmanTests
         Assert.EndsWith("***;NEG", result);
     }
 
+    // Проверка получения списка категорий
     [Fact]
     public void Test_WordService_GetAvailableCategories()
     {
@@ -153,6 +164,7 @@ public class HangmanTests
         Assert.Contains("Семья", categories);
     }
 
+    // Проверка существования категорий
     [Fact]
     public void Test_WordService_CategoryExists()
     {
@@ -163,12 +175,14 @@ public class HangmanTests
         Assert.False(wordService.CategoryExists("Несуществующая"));
     }
 
+    // Проверка количества рисунков виселицы
     [Fact]
     public void Test_HangmanArt_Drawings_Count()
     {
         Assert.Equal(8, HangmanArtData.Drawings.Length);
     }
 
+    // Проверка получения корректного рисунка
     [Fact]
     public void Test_HangmanArt_GetDrawing_ValidIndex()
     {
@@ -177,6 +191,7 @@ public class HangmanTests
         Assert.NotEmpty(drawing);
     }
 
+    // Проверка загрузки категорий из WordData
     [Fact]
     public void Test_WordData_GetDefaultCategories()
     {
@@ -186,6 +201,7 @@ public class HangmanTests
         Assert.Equal(4, categories.Count);
     }
 
+    // Тест метода MakeGuess движка
     [Fact]
     public void Test_MakeGuess_ValidLetter_CorrectGuess()
     {
@@ -199,6 +215,7 @@ public class HangmanTests
         Assert.Equal(GameResult.InProgress, gameState.Result);
     }
 
+    // Проверка обновления прогресса для нескольких букв
     [Fact]
     public void Test_UpdateProgress_MultipleLetters()
     {
@@ -210,6 +227,7 @@ public class HangmanTests
         Assert.Equal("мама", gameState.GetProgressString());
     }
 
+    // Проверка обработки повторяющихся букв
     [Fact]
     public void Test_UpdateProgress_RepeatedLetters()
     {
@@ -220,6 +238,7 @@ public class HangmanTests
         Assert.Equal("б*б****", gameState.GetProgressString());
     }
 
+    // Проверка условия победы
     [Fact]
     public void Test_CheckWinCondition_AllLettersGuessed()
     {
@@ -233,6 +252,7 @@ public class HangmanTests
         Assert.Equal("кот", gameState.GetProgressString());
     }
 
+    // Проверка отсутствия победы при частичном угадывании
     [Fact]
     public void Test_CheckWinCondition_PartialLetters_NotWon()
     {
@@ -245,6 +265,7 @@ public class HangmanTests
         Assert.Equal("ко*", gameState.GetProgressString());
     }
 
+    // Проверка условия проигрыша
     [Fact]
     public void Test_CheckLoseCondition_NoAttemptsLeft()
     {
@@ -258,6 +279,7 @@ public class HangmanTests
         Assert.Equal(0, gameState.RemainingAttempts);
     }
 
+    // Проверка продолжения игры при оставшихся попытках
     [Fact]
     public void Test_CheckLoseCondition_OneAttemptLeft_NotLost()
     {
@@ -270,6 +292,7 @@ public class HangmanTests
         Assert.Equal(1, gameState.RemainingAttempts);
     }
 
+    // Проверка регистронезависимого угадывания
     [Fact]
     public void Test_CaseInsensitiveGuessing()
     {
@@ -282,16 +305,19 @@ public class HangmanTests
         Assert.Equal(GameResult.POS, gameState.Result);
     }
 
+    // Проверка проигрыша с частичным прогрессом
     [Fact]
     public void Test_LoseWithPartialProgress()
     {
         var gameState = new GameState("ПРОГРАММИРОВАНИЕ", 5);
 
-        gameState.GuessLetter('X');
+        gameState.GuessLetter('П');
         gameState.GuessLetter('Y');
         gameState.GuessLetter('Z');
-        gameState.GuessLetter('Q');
+        gameState.GuessLetter('М');
         gameState.GuessLetter('W');
+        gameState.GuessLetter('Q');
+        gameState.GuessLetter('L');
 
         Assert.Equal(GameResult.NEG, gameState.Result);
         Assert.True(gameState.GetProgressString().Contains('*'));

@@ -1,7 +1,11 @@
 ﻿using Hangman.Game.Enums;
 namespace Hangman.Game.Models;
 
-// Класс состояния игры
+/// <summary>
+/// Представляет состояние игры "Виселица", включая прогресс угадывания,
+/// использованные буквы, оставшиеся попытки и результат игры.
+/// Управляет логикой проверки победных и проигрышных условий.
+/// </summary>
 public class GameState
 {
     public string TargetWord { get; }

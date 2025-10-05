@@ -1,6 +1,9 @@
 ﻿namespace Hangman.Game.Models;
 
-// Класс "загаданного" слова
+/// <summary>
+/// Представляет загаданное слово в игре с текстом, подсказкой и категорией.
+/// Обеспечивает единообразное хранение и обработку игровых слов.
+/// </summary>
 public class Word
 {
     public string Text { get; }
@@ -9,7 +12,7 @@ public class Word
 
     public Word(string text, string hint, string category)
     {
-        Text = text.ToLower(); // Для упрощения сравнения букв независимо от регистра ввод
+        Text = text.ToLower();
         Hint = hint;
         Category = category;
     }

@@ -1,7 +1,10 @@
 ﻿using Hangman.Game.Enums;
 namespace Hangman.Game.Models;
 
-// Класс категории слова
+/// <summary>
+/// Представляет категорию слов в игре, содержащую слова, распределенные по уровням сложности.
+/// Обеспечивает организацию словаря и случайный выбор слов для игрового процесса.
+/// </summary>
 public class WordCategory
 {
     public string Name { get; }

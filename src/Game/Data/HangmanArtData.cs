@@ -1,4 +1,9 @@
 ﻿namespace Hangman.Game.Data;
+
+/// <summary>
+/// Содержит ASCII-арт для визуализации виселицы в игре.
+/// Рисунки показывают прогресс игры от пустой виселицы до полной фигуры.
+/// </summary>
 public static class HangmanArtData
 {
     public static readonly string[] Drawings = {

@@ -3,6 +3,11 @@ using Hangman.Game.Models;
 using Hangman.Game.Services;
 
 namespace Hangman.Game.Engine;
+
+/// <summary>
+/// Основной движок игры "Виселица", управляющий игровой логикой и состоянием.
+/// Обеспечивает работу как интерактивного, так и неинтерактивного режимов.
+/// </summary>
 public class HangmanEngine
 {
     private readonly WordService _wordService;

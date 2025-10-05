@@ -3,6 +3,11 @@ using Hangman.Game.Enums;
 using Hangman.Game.Models;
 
 namespace Hangman.UI;
+
+/// <summary>
+/// Статический класс для визуализации игрового состояния "Виселицы".
+/// Отвечает за отображение интерфейса игры, включая виселицу, прогресс и подсказки.
+/// </summary>
 public static class HangmanVisualizer
 {
     public static void DisplayGameState(GameState gameState, string category = null,

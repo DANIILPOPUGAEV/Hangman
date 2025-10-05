@@ -2,6 +2,11 @@
 using Hangman.Game.Models;
 
 namespace Hangman.Game.Data;
+
+/// <summary>
+/// Статический класс, содержащий словарь слов для игры с категориями и подсказками.
+/// Слова распределены по уровням сложности.
+/// </summary>
 public static class WordData
 {
     public static List<WordCategory> GetCategories()
