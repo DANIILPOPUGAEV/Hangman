@@ -4,6 +4,8 @@ VisualStudioVersion = 17.5.2.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hangman", "src\Hangman.csproj", "{B7720402-5B0D-3542-70E3-E58EF1069C42}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "tests\Tests\Tests.csproj", "{7D848324-905D-434E-A25A-2DB1B2CF7394}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -14,6 +16,10 @@ Global
 		{B7720402-5B0D-3542-70E3-E58EF1069C42}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B7720402-5B0D-3542-70E3-E58EF1069C42}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B7720402-5B0D-3542-70E3-E58EF1069C42}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D848324-905D-434E-A25A-2DB1B2CF7394}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D848324-905D-434E-A25A-2DB1B2CF7394}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D848324-905D-434E-A25A-2DB1B2CF7394}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D848324-905D-434E-A25A-2DB1B2CF7394}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
