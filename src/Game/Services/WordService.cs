@@ -44,15 +44,11 @@ public class WordService
         }
 
         if (availableCategories.Count == 0) { return null; }
-            
-        // Попробовать найти слово выбранной сложности
         foreach (var category in availableCategories.OrderBy(_ => _random.Next()))
         {
             var word = category.GetRandomWord(difficulty);
             if (word != null) { return word; }
         }
-
-        // Если не нашли, попробовать любую сложность
         foreach (var category in availableCategories.OrderBy(_ => _random.Next()))
         {
             foreach (var level in Enum.GetValues<DifficultyLevel>().OrderBy(_ => _random.Next()))

@@ -31,12 +31,14 @@ public class GameState
         Result = GameResult.InProgress;
         HintUsed = false;
     }
-
     public bool UseHint()
     {
-        if (HintUsed || string.IsNullOrEmpty(Hint) || RemainingAttempts <= HintPenalty) { return false; }
-        else 
-        { 
+        if (HintUsed || string.IsNullOrEmpty(Hint) || RemainingAttempts <= HintPenalty)
+        {
+            return false;
+        }
+        else
+        {
             HintUsed = true;
             RemainingAttempts -= HintPenalty;
             return true;
