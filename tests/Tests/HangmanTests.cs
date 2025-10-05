@@ -2,6 +2,7 @@ using Hangman.Game.Engine;
 using Hangman.Game.Enums;
 using Hangman.Game.Models;
 using Hangman.Game.Services;
+using Hangman.UI;
 namespace Tests;
 
 public class HangmanTests
@@ -113,5 +114,27 @@ public class HangmanTests
         int attemptsAfter = gameState.RemainingAttempts;
 
         Assert.Equal(attemptsBefore - 2, attemptsAfter);
+    }
+
+    [Fact]
+    public void Test_NonInteractiveMode_Win()
+    {
+        var engine = new HangmanEngine();
+        var nonInteractive = new NonInteractiveMode(engine);
+
+        string result = nonInteractive.Run("สฮา", "สาฮภ");
+
+        Assert.Equal("สฮา;POS", result);
+    }
+
+    [Fact]
+    public void Test_NonInteractiveMode_Lose()
+    {
+        var engine = new HangmanEngine();
+        var nonInteractive = new NonInteractiveMode(engine);
+
+        string result = nonInteractive.Run("สฮา", "XYZPQW");
+
+        Assert.EndsWith("***;NEG", result);
     }
 }
