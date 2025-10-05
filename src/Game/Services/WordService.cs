@@ -67,7 +67,21 @@ public class WordService
 
     public List<string> GetAvailableCategories()
     {
-        return _categories.Keys.ToList();
+        return _categories.Keys.OrderBy(name => name).ToList();
+    }
+
+    public bool CategoryExists(string categoryName)
+    {
+        return _categories.ContainsKey(categoryName);
+    }
+
+    public int GetWordsCountInCategory(string categoryName)
+    {
+        if (_categories.ContainsKey(categoryName))
+        {
+            return _categories[categoryName].Words.Values.Sum(words => words.Count);
+        }
+        return 0;
     }
 
     public bool HasWordsForDifficulty(DifficultyLevel difficulty, string categoryName = null)

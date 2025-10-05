@@ -137,4 +137,37 @@ public class HangmanTests
 
         Assert.EndsWith("***;NEG", result);
     }
+
+    [Fact]
+    public void Test_WordService_GetAvailableCategories()
+    {
+        var wordService = new WordService();
+        var categories = wordService.GetAvailableCategories();
+
+        Assert.NotNull(categories);
+        Assert.NotEmpty(categories);
+        Assert.Contains("Животные", categories);
+        Assert.Contains("Фрукты", categories);
+        Assert.Contains("Профессии", categories);
+        Assert.Contains("Семья", categories);
+    }
+
+    [Fact]
+    public void Test_WordService_CategoryExists()
+    {
+        var wordService = new WordService();
+
+        Assert.True(wordService.CategoryExists("Животные"));
+        Assert.True(wordService.CategoryExists("Фрукты"));
+        Assert.False(wordService.CategoryExists("Несуществующая"));
+    }
+
+    [Fact]
+    public void Test_WordService_GetWordsCountInCategory()
+    {
+        var wordService = new WordService();
+
+        int count = wordService.GetWordsCountInCategory("Животные");
+        Assert.True(count > 0);
+    }
 }

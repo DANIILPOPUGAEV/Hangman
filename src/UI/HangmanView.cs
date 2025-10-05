@@ -80,4 +80,31 @@ public static class HangmanVisualizer
         }
         Console.WriteLine();
     }
+
+    public static void DisplayHelp()
+    {
+        Console.Clear();
+        Console.WriteLine("=== ПОМОЩЬ ПО ИГРЕ 'ВИСЕЛИЦА' ===");
+        Console.WriteLine();
+        Console.WriteLine("Цель игры: угадать загаданное слово, вводя буквы.");
+        Console.WriteLine();
+        Console.WriteLine("Правила:");
+        Console.WriteLine("  • Вводите по одной букве за раз");
+        Console.WriteLine("  • Неправильные буквы уменьшают количество попыток");
+        Console.WriteLine("  • Игра заканчивается когда слово угадано или закончились попытки");
+        Console.WriteLine();
+        Console.WriteLine("Команды:");
+        Console.WriteLine("  [буква] - угадать букву");
+        Console.WriteLine("  hint    - получить подсказку (-2 попытки)");
+        Console.WriteLine("  quit    - выйти из игры");
+        Console.WriteLine("  help    - показать эту справку");
+        Console.WriteLine();
+        Console.WriteLine("Уровни сложности:");
+        Console.WriteLine("  • Легкий   - 8 попыток, короткие слова");
+        Console.WriteLine("  • Средний  - 6 попыток, слова средней длины");
+        Console.WriteLine("  • Сложный  - 5 попыток, длинные слова");
+        Console.WriteLine();
+        Console.WriteLine("Нажмите любую клавишу для возврата в игру...");
+        Console.ReadKey();
+    }
 }
